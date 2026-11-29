@@ -15,7 +15,7 @@ The current version of Study Hours Tracker lets users:
 - **Record study sessions:** Enter a course name, date, and duration in minutes.
 - **Save study sessions:** Store records in a local CSV file so they aren't lost when the program closes.
 - **View weekly summaries:** See total study time for the current week, including a breakdown by course.
-- - **View weekly study charts:** Compare courses using text-based bars, see which courses took the most study time, and check each course's percentage of the weekly total.
+- **View weekly study charts:** Compare courses using text-based bars, see which courses took the most study time, and check each course's percentage of the weekly total.
 
 The weekly summary covers Monday through Sunday. If multiple sessions are recorded for the same course, their durations are added together. Courses are displayed alphabetically, and study time is shown in hours and minutes.
 
