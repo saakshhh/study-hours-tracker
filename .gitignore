@@ -1,3 +1,4 @@
 *.class
 out/
 study_sessions.csv
+.DS_Store

@@ -40,7 +40,8 @@ public class StudyHoursTracker {
             System.out.println("\n=== Main Menu ===");
             System.out.println("1. Record Study Session");
             System.out.println("2. View Weekly Summary");
-            System.out.println("3. Exit");
+            System.out.println("3. View Weekly Study Chart");
+            System.out.println("4. Exit");
             System.out.print("Choose an option: ");
 
             if (!scanner.hasNextLine()) {
@@ -57,14 +58,18 @@ public class StudyHoursTracker {
                 case "2":
                     showWeeklySummary(sessions);
                     break;
-
+                
                 case "3":
+                    showWeeklyChart(sessions);
+                    break;
+
+                case "4":
                     System.out.println("Goodbye!");
                     running = false;
                     break;
 
                 default:
-                    System.out.println("Invalid option. Please enter 1, 2, or 3.");
+                    System.out.println("Invalid option. Please enter 1, 2, 3, or 4.");
             }
         }
 
@@ -143,19 +148,14 @@ public class StudyHoursTracker {
         try {
             boolean needsHeader = !Files.exists(DATA_FILE) || Files.size(DATA_FILE) == 0;
 
-            String row = session.course + ","
-                    + session.date + ","
-                    + session.minutes + "\n";
+            String row = session.course + "," + session.date + "," + session.minutes + "\n";
 
             if (needsHeader) {
                 row = "course,date,minutes\n" + row;
             }
 
             // append instead of overwriting so older study sessions aren't lost
-            Files.writeString(DATA_FILE, row,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND);
-
+            Files.writeString(DATA_FILE, row, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
             return true;
 
         } catch (IOException e) {
@@ -281,4 +281,65 @@ public class StudyHoursTracker {
         System.out.println("--------------------------------");
         System.out.printf("%-20s %s%n", "Total", formatStudyTime(totalMinutes));
     }
+
+
+    
+    private static void showWeeklyChart(ArrayList<StudySession> sessions) {
+        HashMap<String, Integer> weeklyMinutes = calculateWeeklyMinutes(sessions);
+
+        LocalDate startOfWeek = getStartOfWeek();
+        LocalDate endOfWeek = startOfWeek.plusDays(6);
+
+        System.out.println("\n=== Weekly Study Chart ===");
+        System.out.println("Week: " + startOfWeek + " to " + endOfWeek);
+
+        if (weeklyMinutes.isEmpty()) {
+            System.out.println("\nNo study sessions recorded this week.");
+            return;
+        }
+
+        ArrayList<String> courses = new ArrayList<>(weeklyMinutes.keySet());
+
+        // put courses with more study time first
+        for (int i = 0; i < courses.size(); i++) {
+            for (int j = i + 1; j < courses.size(); j++) {
+                if (weeklyMinutes.get(courses.get(j)) > weeklyMinutes.get(courses.get(i))) {
+
+                    String temp = courses.get(i);
+                    courses.set(i, courses.get(j));
+                    courses.set(j, temp);
+                }
+            }
+        }
+
+        int totalMinutes = 0;
+        int maxMinutes = 0;
+
+        for (int minutes : weeklyMinutes.values()) {
+            totalMinutes += minutes;
+            maxMinutes = Math.max(maxMinutes, minutes);
+        }
+
+        System.out.println("\nStudy Time by Course");
+        System.out.println("--------------------------------------------------------------");
+        System.out.printf("%-20s %-20s %7s  %s%n", "Course", "Bar", "Share", "Time");
+
+        for (String course : courses) {
+            int minutes = weeklyMinutes.get(course);
+
+            // scale bars to 20 characters so they are easy to compare
+            int barLength = Math.max(1, (int) Math.round(minutes * 20.0 / maxMinutes));
+
+            String bar = "#".repeat(barLength);
+
+            double percentage = minutes * 100.0 / totalMinutes;
+
+            System.out.printf("%-20s %-20s %6.1f%%  %s%n", course, bar, percentage, formatStudyTime(minutes));
+        }
+
+        System.out.println("--------------------------------------------------------------");
+        System.out.println("Total: " + formatStudyTime(totalMinutes));
+        System.out.println("\nBar lengths are relative to the most studied course.");
+    }
+
 }
