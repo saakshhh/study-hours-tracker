@@ -15,6 +15,7 @@ The current version of Study Hours Tracker lets users:
 - **Record study sessions:** Enter a course name, date, and duration in minutes.
 - **Save study sessions:** Store records in a local CSV file so they aren't lost when the program closes.
 - **View weekly summaries:** See total study time for the current week, including a breakdown by course.
+- **View weekly study charts:** Compare courses using text-based bars, see which courses took the most study time, and check each course's percentage of the weekly total.
 
 The weekly summary covers Monday through Sunday. If multiple sessions are recorded for the same course, their durations are added together. Courses are displayed alphabetically, and study time is shown in hours and minutes.
 
@@ -73,7 +74,8 @@ Welcome to Study Hours Tracker!
 === Main Menu ===
 1. Record Study Session
 2. View Weekly Summary
-3. Exit
+3. View Weekly Study Chart
+4. Exit
 Choose an option:
 ```
 
@@ -129,9 +131,41 @@ If no sessions have been recorded for the current week, the program displays:
 No study sessions recorded this week.
 ```
 
-### 3. Exit the Program
 
-Choose Option `3` to close the program.
+### 3. View the Weekly Study Chart
+
+Choose Option `3` to see a visual breakdown of study time for the current week.
+
+I added this feature so it's easier to compare how much time I'm spending on different courses. The courses with the most study time appear first, and the bars make it easier to see the differences.
+
+Here's an example from my testing:
+
+```text
+=== Weekly Study Chart ===
+Week: 2026-11-23 to 2026-11-29
+
+Study Time by Course
+--------------------------------------------------------------
+Course               Bar                    Share  Time
+CS 193               ####################   44.1%  1 hr 15 min
+CS 240               ################       35.3%  1 hr 0 min
+CS 348               #########              20.6%  35 min
+--------------------------------------------------------------
+Total: 2 hr 50 min
+
+Bar lengths are relative to the most studied course.
+```
+
+The course with the most study time gets a bar of 20 `#` characters. The other bars are scaled based on that course's study time.
+
+The percentages show how much of the total weekly study time went toward each course.
+
+The chart uses the same saved sessions as the weekly summary, so recording a new session automatically affects both views.
+
+
+### 4. Exit the Program
+
+Choose Option `4` to close the program.
 
 Your saved study sessions will still be available the next time you run it.
 
@@ -188,7 +222,7 @@ Some of the cases I tested included:
 - Checking the weekly calculations for multiple courses.
 - Closing and restarting the program to verify that saved records were loaded correctly.
 
-The tests I completed produced the expected results, and I didn't encounter any crashes.
+The tests I completed produced the expected results, and I didn't encounter any crashes. I also tested the weekly study chart and confirmed that the bars, course percentages, and total study time updated correctly after recording another session.
 
 The full testing notes and results are available here:
 
@@ -201,7 +235,7 @@ Now that the basic tracker is working, there are a few additional features I'd l
 - [ ] Add weekly study goals and track progress toward them.
 - [ ] Allow users to edit or delete previously recorded sessions.
 - [ ] Compare study hours across multiple weeks.
-- [ ] Display simple text-based bar charts showing study time by course.
+- [x] Display simple text-based bar charts showing study time by course.
 
 These features weren't necessary for the initial MVP, but they would make the tracker more useful over time.
 
