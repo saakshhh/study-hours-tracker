@@ -250,6 +250,12 @@ These features weren't necessary for the initial MVP, but they would make the tr
 
 ![Study Hours Tracker System Diagram](System%20Diagram.png)
 
+## Project Walkthrough
+
+I recorded a walkthrough of my CS 193 final project where I explain why I built the Study Hours Tracker, demonstrate the main features, walk through some of the Java code, and talk about what I'd like to add next.
+
+[Watch my project walkthrough on YouTube](https://youtu.be/5-djRxQgbl4)
+
 ## Author
 
 Saksham Singh
